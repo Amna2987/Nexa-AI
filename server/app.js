@@ -16,6 +16,11 @@ const { AppError } = require("./utils/errors");
 
 const app = express();
 
+require("dotenv").config();
+
+const env = require("./config/validate-env");
+const connectDB = require("./config/db");
+
 const isProduction = process.env.NODE_ENV === "production";
 
 // Trust only the number of reverse proxies actually in front of Express.
@@ -70,6 +75,16 @@ app.use(
 
 // CSRF protection for state-changing API requests.
 app.use("/api", csrfProtection);
+
+// Ensure MongoDB is connected before handling database-dependent requests.
+app.use(async (req, res, next) => {
+  try {
+    await connectDB(env.MONGO_URI);
+    next();
+  } catch (error) {
+    next(error);
+  }
+});
 
 // Temporary Passport OAuth state sessions.
 app.use(
