@@ -243,7 +243,7 @@ exports.loginService = async (loginData) => {
     sub: userId,
     email: loginUser.email,
     role: loginUser.role,
-    tokenVersion: user.tokenVersion ?? 0,
+    tokenVersion: loginUser.tokenVersion ?? 0,
   });
 
   const refreshToken = TokenService.signRefreshToken({
