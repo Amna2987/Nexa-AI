@@ -58,9 +58,19 @@ async function authenticate(req, res, next) {
 
   try {
     // Always obtain the current role and verification status from MongoDB.
-   const user = await User.findById(payload.sub).select(
+const user = await User.findById(payload.sub).select(
   "_id username email role isVerified tokenVersion"
 );
+
+if (!user || !user.isVerified) {
+  return next(
+    new AppError(
+      "Your account is unavailable or requires email verification",
+      401,
+      "ACCOUNT_UNAVAILABLE"
+    )
+  );
+}
 
 const currentVersion = user.tokenVersion ?? 0;
 const tokenVersion = payload.tokenVersion ?? 0;
@@ -75,27 +85,17 @@ if (tokenVersion !== currentVersion) {
   );
 }
 
-    if (!user || !user.isVerified) {
-      return next(
-        new AppError(
-          "Your account is unavailable or requires email verification",
-          401,
-          "ACCOUNT_UNAVAILABLE"
-        )
-      );
-    }
+// Expose a consistent authenticated-user object.
+req.user = {
+  id: user._id.toString(),
+  sub: user._id.toString(),
+  username: user.username,
+  email: user.email,
+  role: user.role,
+  isVerified: user.isVerified,
+};
 
-    // Expose a consistent authenticated-user object.
-    req.user = {
-      id: user._id.toString(),
-      sub: user._id.toString(),
-      username: user.username,
-      email: user.email,
-      role: user.role,
-      isVerified: user.isVerified,
-    };
-
-    return next();
+return next();
   } catch (error) {
     return next(error);
   }
