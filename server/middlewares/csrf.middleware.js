@@ -8,17 +8,9 @@ const SAFE_METHODS = new Set([
 ]);
 
 function getAllowedOrigins() {
-  return (process.env.CLIENT_ORIGIN || "http://localhost:5173")
+  return (process.env.ALLOWED_ORIGINS || "")
     .split(",")
-    .map((item) => {
-      try {
-        return new URL(item.trim()).origin;
-      } catch {
-        throw new Error(
-          "CLIENT_ORIGIN must contain valid absolute origins."
-        );
-      }
-    })
+    .map((origin) => origin.trim())
     .filter(Boolean);
 }
 

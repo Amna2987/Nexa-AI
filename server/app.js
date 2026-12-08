@@ -1,3 +1,4 @@
+require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
@@ -16,7 +17,6 @@ const { AppError } = require("./utils/errors");
 
 const app = express();
 
-require("dotenv").config();
 
 const env = require("./config/validate-env");
 const connectDB = require("./config/db");
@@ -50,9 +50,9 @@ app.use(express.urlencoded({ extended: false, limit: "10kb" }));
 app.use(cookieParser());
 
 // Exact frontend origins. Multiple origins can be comma-separated.
-const allowedOrigins = (process.env.CLIENT_ORIGIN || "http://localhost:5173")
+const allowedOrigins = env.ALLOWED_ORIGINS
   .split(",")
-  .map((origin) => new URL(origin.trim()).origin);
+  .map((origin) => origin.trim());
 
 const allowedOriginSet = new Set(allowedOrigins);
 
