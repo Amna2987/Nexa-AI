@@ -1,4 +1,3 @@
-
 import axios from "axios";
 
 // Backend API base URL.
@@ -12,6 +11,7 @@ const api = axios.create({
   timeout: 15000,
   headers: {
     Accept: "application/json",
+    "X-Requested-With": "XMLHttpRequest",
   },
 });
 
@@ -63,14 +63,9 @@ function normalizeApiError(error) {
 
   if (responseBody) {
     error.message =
-      responseBody.message ||
-      error.message ||
-      "Something went wrong.";
+      responseBody.message || error.message || "Something went wrong.";
 
-    error.code =
-      responseBody.code ||
-      responseBody.error?.code ||
-      error.code;
+    error.code = responseBody.code || responseBody.error?.code || error.code;
 
     error.status = error.response?.status;
   }
@@ -90,13 +85,12 @@ api.interceptors.request.use(
     }
 
     if (currentAccessToken) {
-      config.headers.Authorization =
-        `Bearer ${currentAccessToken}`;
+      config.headers.Authorization = `Bearer ${currentAccessToken}`;
     }
 
     return config;
   },
-  (error) => Promise.reject(error)
+  (error) => Promise.reject(error),
 );
 
 // Automatically refresh expired access tokens.
@@ -105,9 +99,7 @@ api.interceptors.response.use(
 
   async (error) => {
     const originalRequest = error.config;
-    const errorCode =
-      error.response?.data?.code ||
-      error.code;
+    const errorCode = error.response?.data?.code || error.code;
 
     // This must come before the normal 401 refresh check.
     // A revoked token must not be refreshed.
@@ -146,7 +138,7 @@ api.interceptors.response.use(
 
             if (!data?.accessToken) {
               throw new Error(
-                "The refresh endpoint did not return an access token."
+                "The refresh endpoint did not return an access token.",
               );
             }
 
@@ -166,8 +158,7 @@ api.interceptors.response.use(
       // Retry the original request.
       originalRequest.headers = originalRequest.headers || {};
 
-      originalRequest.headers.Authorization =
-        `Bearer ${data.accessToken}`;
+      originalRequest.headers.Authorization = `Bearer ${data.accessToken}`;
 
       return api(originalRequest);
     } catch (refreshError) {
@@ -176,7 +167,7 @@ api.interceptors.response.use(
 
       return Promise.reject(normalizeApiError(refreshError));
     }
-  }
+  },
 );
 
 export default api;
