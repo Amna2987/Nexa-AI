@@ -12,6 +12,7 @@ const errorMiddleware = require("./middlewares/error.middleware");
 const csrfProtection = require("./middlewares/csrf.middleware");
 const passport = require("./config/passport");
 const adminRoutes = require("./routes/admin.routes");
+const userRoutes = require("./routes/user.routes");
 
 const { AppError } = require("./utils/errors");
 
@@ -126,6 +127,9 @@ app.use("/api/auth", authRoutes);
 
 // Admin routes
 app.use("/api/admin", adminRoutes);
+
+// User routes
+app.use("/api/user", userRoutes);
 
 // API not found
 app.use("/api", (req, res, next) => {

@@ -1,10 +1,14 @@
 
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 
 export default function Login() {
+
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const redirectTo = location.state?.from?.pathname || "/dashboard";
 
   const {
     login,
@@ -34,13 +38,17 @@ export default function Login() {
         message: "Welcome back to Nexa AI!",
       });
 
-      navigate("/", { replace: true });
+      navigate(
+  redirectTo === "/" || redirectTo === "/login"
+    ? "/dashboard"
+    : redirectTo,
+  { replace: true }
+);
     } catch (error) {
-        console.log("error", error.code)
-    //   if (error.code === "EMAIL_NOT_VERIFIED") {
-      if (error.code === "INTERNAL_ERROR") {
+      console.log("error", error.code)
+      //   if (error.code === "EMAIL_NOT_VERIFIED") {
+      if (error.code === "EMAIL_NOT_VERIFIED") {
         setShowResend(true);
-        console.log(error)
 
         setNotice({
           type: "warning",
@@ -131,13 +139,13 @@ export default function Login() {
               className="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 outline-none focus:border-blue-500"
             />
             <div className="text-right">
-  <Link
-    to="/forgot-password"
-    className="text-sm text-blue-400 hover:underline"
-  >
-    Forgot password?
-  </Link>
-</div>
+              <Link
+                to="/forgot-password"
+                className="text-sm text-blue-400 hover:underline"
+              >
+                Forgot password?
+              </Link>
+            </div>
           </div>
 
           <button

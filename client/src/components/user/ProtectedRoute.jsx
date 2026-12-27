@@ -12,9 +12,13 @@ export default function ProtectedRoute({
   if (isLoading) {
     return (
       <main className="flex min-h-screen items-center justify-center bg-slate-950 text-white">
-        <p className="text-slate-400">
-          Checking your session...
-        </p>
+        <div className="flex flex-col items-center gap-3">
+          <div className="size-8 animate-spin rounded-full border-2 border-slate-700 border-t-violet-500" />
+
+          <p className="text-sm text-slate-400">
+            Checking your session...
+          </p>
+        </div>
       </main>
     );
   }
@@ -30,10 +34,10 @@ export default function ProtectedRoute({
   }
 
   if (
-    allowedRoles &&
+    allowedRoles?.length &&
     !allowedRoles.includes(user.role)
   ) {
-    return <Navigate to="/" replace />;
+    return <Navigate to="/dashboard" replace />;
   }
 
   return children || <Outlet />;

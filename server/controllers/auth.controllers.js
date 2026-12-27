@@ -84,7 +84,6 @@ exports.loginController = async (req, res) => {
     await authServices.loginService(req.body);
 
   res.cookie(COOKIE_NAME, refreshToken, cookieOptions());
-
   return success(
     res,
     "Login successful",
@@ -196,8 +195,11 @@ exports.logoutController = async (req, res) => {
 
 // Google OAuth callback
 exports.googleCallbackController = async (req, res) => {
-  const clientOrigin =
-    process.env.CLIENT_ORIGIN || "http://localhost:5173";
+  const clientOrigin = process.env.CLIENT_ORIGIN;
+
+if (!clientOrigin) {
+  throw new Error("CLIENT_ORIGIN is not configured.");
+}
 
   if (req.user?.verificationRequired) {
     return res.redirect(

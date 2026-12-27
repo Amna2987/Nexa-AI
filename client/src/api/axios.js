@@ -23,6 +23,10 @@ export function setAccessToken(token) {
   currentAccessToken = token || null;
 }
 
+export function getAccessToken() {
+  return currentAccessToken;
+}
+
 export function registerAuthHandlers(handlers) {
   authHandlers = handlers || {};
 

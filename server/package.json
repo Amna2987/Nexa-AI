@@ -4,14 +4,16 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": " node --watch server.js",
-    "start": "node server.js"
+     "dev": "node --dns-result-order=ipv4first --watch server.js",
+  "start": "node --dns-result-order=ipv4first server.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@google/genai": "^3.12.0",
     "bcryptjs": "^3.0.3",
+    "cloudinary": "^1.41.0",
     "connect-mongo": "^6.0.0",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
@@ -22,9 +24,12 @@
     "helmet": "^8.3.0",
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.11.2",
+    "multer": "^2.5.0",
+    "multer-storage-cloudinary": "^4.0.0",
     "nodemailer": "^10.1.7",
     "passport": "^0.7.0",
     "passport-google-oauth20": "^2.0.0",
+    "pdf-parse": "^2.4.5",
     "zod": "^4.6.7"
   }
 }

@@ -16,7 +16,7 @@ export default function OAuthCallback() {
         message: "Welcome to Nexa AI! You are signed in.",
       });
 
-      navigate("/", { replace: true });
+      navigate("/dashboard", { replace: true });
     } else {
       setNotice({
         type: "error",

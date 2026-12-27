@@ -480,7 +480,7 @@ exports.googleLoginService = async (profile) => {
   });
 
   await saveRefreshSession(userId, refreshToken);
-
+console.log("Google login successful for user:", accessToken);
   return {
     user,
     accessToken,

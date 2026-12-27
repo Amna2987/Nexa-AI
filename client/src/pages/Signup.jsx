@@ -17,6 +17,7 @@ export default function Signup() {
 
   async function handleSubmit(e) {
     e.preventDefault();
+    
 
     if (password !== confirmPassword) {
       setNotice({
@@ -25,7 +26,7 @@ export default function Signup() {
       });
       return;
     }
-
+ 
     try {
       setLoading(true);
 
