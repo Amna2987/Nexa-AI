@@ -1,6 +1,6 @@
 const mongoose = require("mongoose");
 
-const Document = require("../models/document.model");
+const Document = require("../models/Document.model");
 const KnowledgeChunk = require("../models/KnowledgeChunk");
 
 const chunkText = require("./chunkText");

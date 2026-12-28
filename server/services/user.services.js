@@ -1,6 +1,6 @@
 
 const User = require("../models/User.model");
-const Document = require("../models/document.model");
+const Document = require("../models/Document.model");
 const KnowledgeChunk = require("../models/KnowledgeChunk");
 const cloudinary = require("../config/cloudinary");
 
