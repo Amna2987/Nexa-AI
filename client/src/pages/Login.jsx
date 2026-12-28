@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import { Link, useNavigate, useLocation } from "react-router-dom";
+import { X } from "lucide-react";
 
 export default function Login() {
 
@@ -96,7 +97,15 @@ export default function Login() {
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-slate-950 px-4 text-white">
-      <div className="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900 p-8 shadow-xl">
+      <div className="relative w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900 p-8 shadow-xl">
+        <button
+  type="button"
+  onClick={() => navigate("/")}
+  aria-label="Close login"
+  className="absolute right-5 top-5 rounded-full p-2 text-slate-400 transition hover:bg-slate-800 hover:text-white"
+>
+  <X size={20} />
+</button>
         <h1 className="text-center text-3xl font-bold">
           Welcome Back
         </h1>

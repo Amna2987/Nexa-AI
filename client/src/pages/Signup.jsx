@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { X } from "lucide-react";
 
 export default function Signup() {
   const navigate = useNavigate();
@@ -55,7 +56,15 @@ export default function Signup() {
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-slate-950 px-4 py-8 text-white">
-      <div className="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900 p-8 shadow-xl">
+      <div className="relative w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900 p-8 shadow-xl">
+        <button
+  type="button"
+  onClick={() => navigate("/")}
+  aria-label="Close signup"
+  className="absolute right-5 top-5 rounded-full p-2 text-slate-400 transition hover:bg-slate-800 hover:text-white"
+>
+  <X size={20} />
+</button>
         <h1 className="text-center text-3xl font-bold">
           Create Account
         </h1>

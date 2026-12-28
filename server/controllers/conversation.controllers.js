@@ -1,6 +1,6 @@
 const mongoose = require("mongoose");
 
-const Document = require("../models/document.model");
+const Document = require("../models/Document.model");
 const { AppError } = require("../utils/errors");
 
 const {

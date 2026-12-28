@@ -48,4 +48,6 @@ const DocumentSchema = new mongoose.Schema(
   },
 );
 
-module.exports = mongoose.model("Document", DocumentSchema);
+module.exports =
+  mongoose.models.Document ||
+  mongoose.model("Document", DocumentSchema);
