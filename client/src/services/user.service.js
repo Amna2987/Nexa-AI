@@ -8,7 +8,9 @@ function unwrapResponse(response) {
 }
 
 const getDocuments = () => api.get("user/documents").then(unwrapResponse);
-const uploadDocument = (data) => api.post("user/upload-document", data).then(unwrapResponse);
+const uploadDocument = (data) => api.post("user/upload-document", data, {
+  timeout: 120000,
+}).then(unwrapResponse);
 const delDocument = (documentId) => api.delete(`user/delete-document/${documentId}`).then(unwrapResponse);
 const searchDocuments = (query) => api.get(`user/search-documents?q=${query}`).then(unwrapResponse);
 const askAi = (question, documentIds) =>

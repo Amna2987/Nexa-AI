@@ -1,5 +1,6 @@
-
+const { CanvasFactory } = require("pdf-parse/worker");
 const { PDFParse } = require("pdf-parse");
+
 const { AppError } = require("../utils/errors");
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024;
@@ -91,23 +92,26 @@ async function extractDocumentText(url, mimetype) {
   }
 
   if (mimetype === "application/pdf") {
-    const parser = new PDFParse({ data: buffer });
+  const parser = new PDFParse({
+    data: buffer,
+    CanvasFactory,
+  });
 
-    try {
-      const result = await parser.getText();
-      const text = result.text?.trim();
+  try {
+    const result = await parser.getText();
+    const text = result.text?.trim();
 
-      if (!text) {
-        throw new AppError(
-          "No readable text found in this PDF."
-        );
-      }
-
-      return text;
-    } finally {
-      await parser.destroy();
+    if (!text) {
+      throw new AppError(
+        "No readable text found in this PDF."
+      );
     }
+
+    return text;
+  } finally {
+    await parser.destroy();
   }
+}
 
   throw new AppError("Unsupported document format.");
 }
