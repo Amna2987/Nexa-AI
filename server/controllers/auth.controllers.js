@@ -178,21 +178,40 @@ exports.changePasswordController = async (req, res) => {
 
 // Logout
 exports.logoutController = async (req, res) => {
-  const refreshToken = req.cookies?.[COOKIE_NAME];
+    const refreshToken = req.cookies?.[COOKIE_NAME];
 
-  await authServices.logoutService(refreshToken);
+    // Revoke the refresh-token session in the database.
+    await authServices.logoutService(refreshToken);
 
-  clearRefreshCookie(res);
+    // Clear the refresh-token cookie.
+    clearRefreshCookie(res);
 
-  return success(
-    res,
-    "Logged out successfully",
-    { ok: true },
-    {},
-    200
-  );
+    // Destroy the temporary Google OAuth session.
+    if (req.session) {
+        await new Promise((resolve, reject) => {
+            req.session.destroy((error) => {
+                if (error) return reject(error);
+                resolve();
+            });
+        });
+    }
+
+    // Clear the browser's OAuth session cookie.
+    res.clearCookie("nexa.oauth.sid", {
+        httpOnly: true,
+        secure: isProduction,
+        sameSite: "lax",
+        path: "/api/auth",
+    });
+
+    return success(
+        res,
+        "Logged out successfully",
+        { ok: true },
+        {},
+        200
+    );
 };
-
 // Google OAuth callback
 exports.googleCallbackController = async (req, res) => {
   const clientOrigin = process.env.CLIENT_ORIGIN;
